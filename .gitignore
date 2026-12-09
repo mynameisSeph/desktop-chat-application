@@ -1,0 +1,7 @@
+models/*.gguf
+runtime/
+data/
+.venv/
+__pycache__/
+bin/
+obj/

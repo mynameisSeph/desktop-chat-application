@@ -1,0 +1,133 @@
+
+<Window x:Class="LocalRag.App.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="LocalRag"
+        Width="900"
+        Height="640"
+        FontSize="15"
+        Loaded="OnLoaded">
+
+    <Grid Background="#F4F6FA">
+
+        <!-- Main Grid Layout -->
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="3*"/>
+            <ColumnDefinition Width="5*"/>
+        </Grid.ColumnDefinitions>
+
+        <Grid.RowDefinitions>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <!-- C0: Document Management -->
+        <Border Grid.Row="0"
+                Grid.Column="0"
+                Background="White"
+                Margin="10"
+                Padding="12"
+                CornerRadius="10">
+
+            <DockPanel>
+
+                <TextBlock Text="My Documents"
+                           FontSize="18"
+                           FontWeight="Bold"
+                           Margin="0,0,0,12"
+                           DockPanel.Dock="Top"/>
+
+                <!-- Add PDF -->
+                <Button x:Name="AddButton"
+                        Content="+ Add PDF"
+                        Padding="12,6"
+                        Margin="0,0,0,10"
+                        Click="AddPdf"
+                        DockPanel.Dock="Top"/>
+
+                <!-- Document Selection -->
+                <ComboBox x:Name="DocBox"
+                          MinWidth="200"
+                          Margin="0,0,0,10"
+                          VerticalContentAlignment="Center"
+                          DockPanel.Dock="Top"/>
+
+                <!-- Summary -->
+                <Button x:Name="SummaryButton"
+                        Content="Summary"
+                        Padding="10,6"
+                        Margin="0,0,0,8"
+                        Click="Summarize"
+                        DockPanel.Dock="Top"/>
+
+                <!-- Critical Questions -->
+                <Button x:Name="QuestionsButton"
+                        Content="Critical Questions"
+                        Padding="10,6"
+                        Click="CriticalQuestions"
+                        DockPanel.Dock="Top"/>
+
+                <!-- Status -->
+                <TextBlock x:Name="Status"
+                           Margin="0,12,0,0"
+                           TextWrapping="Wrap"/>
+
+            </DockPanel>
+        </Border>
+
+        <!-- C1: Chat Result -->
+        <Border Grid.Row="0"
+                Grid.Column="1"
+                Background="White"
+                Margin="10"
+                Padding="12"
+                CornerRadius="10">
+
+            <DockPanel>
+
+                <TextBlock Text="Chat with Documents"
+                           FontSize="18"
+                           FontWeight="Bold"
+                           Margin="0,0,0,12"
+                           DockPanel.Dock="Top"/>
+
+                <TextBox x:Name="Output"
+                         IsReadOnly="True"
+                         TextWrapping="Wrap"
+                         Padding="8"
+                         BorderThickness="0"
+                         Background="Transparent"
+                         VerticalScrollBarVisibility="Auto"/>
+
+            </DockPanel>
+        </Border>
+
+        <!-- Bottom Row: Chat Input -->
+        <Border Grid.Row="1"
+                Grid.Column="0"
+                Grid.ColumnSpan="2"
+                Background="White"
+                Margin="10"
+                Padding="12"
+                CornerRadius="10">
+
+            <DockPanel>
+
+                <Button x:Name="AskButton"
+                        Content="Ask"
+                        Padding="20,6"
+                        MinWidth="80"
+                        DockPanel.Dock="Right"
+                        IsDefault="True"
+                        Click="Ask"/>
+
+                <TextBox x:Name="Input"
+                         Margin="0,0,10,0"
+                         Padding="8"
+                         VerticalContentAlignment="Center"/>
+
+            </DockPanel>
+        </Border>
+
+    </Grid>
+</Window>
